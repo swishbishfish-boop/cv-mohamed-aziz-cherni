@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Aziz Cherni — CV</title>
+<meta name="description" content="CV de Mohamed Aziz Cherni — Vendeur / Conseiller Clientèle">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2420;
+    --cream:#f3efe4;
+    --paper:#fbf9f3;
+    --pine:#0e3b2e;
+    --pine-deep:#0a2b22;
+    --gold:#b8893f;
+    --brick:#a23b2e;
+    --line:rgba(14,59,46,0.18);
+    --maxw:980px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .toolbar{
+    position:fixed;
+    top:18px;
+    right:18px;
+    display:flex;
+    gap:10px;
+    z-index:50;
+  }
+  .toolbar button{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:.02em;
+    border:1px solid var(--pine);
+    background:var(--pine);
+    color:var(--cream);
+    padding:10px 18px;
+    border-radius:999px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    box-shadow:0 4px 14px rgba(14,59,46,0.25);
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .toolbar button:hover{ transform:translateY(-1px); box-shadow:0 6px 18px rgba(14,59,46,0.32); }
+  .toolbar button:active{ transform:translateY(0); }
+  .toolbar button.ghost{
+    background:transparent;
+    color:var(--pine);
+  }
+  .toolbar svg{ width:15px; height:15px; }
+
+  .stage{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:64px 20px 80px;
+  }
+  .sheet{
+    width:100%;
+    max-width:var(--maxw);
+    background:var(--paper);
+    box-shadow:0 1px 2px rgba(14,59,46,0.06), 0 30px 60px -20px rgba(14,59,46,0.35);
+    display:grid;
+    grid-template-columns:280px 1fr;
+    min-height:1120px;
+    position:relative;
+    overflow:hidden;
+  }
+  .sheet::before{
+    content:"";
+    position:absolute;
+    left:280px;
+    top:0;
+    bottom:0;
+    width:4px;
+    background:linear-gradient(to bottom, var(--gold), var(--brick) 50%, var(--pine) 100%);
+  }
+
+  .side{
+    background:var(--pine);
+    background-image:radial-gradient(circle at 15% 8%, rgba(255,255,255,0.06), transparent 45%);
+    color:var(--cream);
+    padding:46px 30px 40px;
+    display:flex;
+    flex-direction:column;
+  }
+  .photo-wrap{
+    width:128px;
+    height:128px;
+    border-radius:50%;
+    overflow:hidden;
+    border:3px solid var(--gold);
+    margin-bottom:22px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.35);
+  }
+  .photo-wrap img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  .side h2{
+    font-family:'Space Mono', monospace;
+    text-transform:uppercase;
+    font-size:11px;
+    letter-spacing:.14em;
+    color:var(--gold);
+    margin:30px 0 10px;
+    font-weight:500;
+  }
+  .side h2:first-of-type{ margin-top:6px; }
+
+  .contact-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  .contact-list li{ display:flex; align-items:center; gap:10px; font-size:13.5px; line-height:1.4; word-break:break-word; }
+  .contact-list svg{ width:15px; height:15px; flex:none; color:var(--gold); }
+  .contact-list a{ color:var(--cream); text-decoration:none; border-bottom:1px solid rgba(243,239,228,0.35); }
+  .contact-list a:hover{ border-color:var(--gold); }
+
+  .lang-row{ display:flex; justify-content:space-between; font-size:13px; margin-bottom:7px; }
+  .lang-row span:first-child{ color:var(--cream); }
+  .lang-level{ color:var(--gold); font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.04em; }
+
+  .skill-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .skill-list li{ font-size:13.5px; line-height:1.45; padding-left:14px; position:relative; }
+  .skill-list li::before{
+    content:"";
+    position:absolute; left:0; top:7px;
+    width:6px; height:6px; border-radius:50%;
+    background:var(--gold);
+  }
+
+  .side-footer{ margin-top:auto; padding-top:30px; font-size:11px; color:rgba(243,239,228,0.55); font-family:'Space Mono', monospace; letter-spacing:.03em; }
+
+  .main{ padding:48px 46px 40px; }
+  .name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:38px;
+    line-height:1.05;
+    color:var(--pine-deep);
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .role{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    color:var(--brick);
+    margin:8px 0 0;
+    letter-spacing:.01em;
+  }
+  .rule{ height:1px; background:var(--line); margin:22px 0 26px; border:none; }
+
+  .section{ margin-bottom:26px; }
+  .section:last-child{ margin-bottom:0; }
+  .section-title{
+    font-family:'Space Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--pine);
+    margin:0 0 12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .section-title::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  .profile-text, .motivation-text{
+    font-size:14.5px;
+    line-height:1.65;
+    color:#2b332e;
+    margin:0;
+  }
+
+  .job{ margin-bottom:18px; }
+  .job:last-child{ margin-bottom:0; }
+  .job-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .job-title{ font-weight:700; font-size:15px; color:var(--pine-deep); }
+  .job-place{ font-weight:500; color:var(--brick); font-size:14px; }
+  .job-date{
+    font-family:'Space Mono', monospace;
+    font-size:11.5px;
+    color:#6b6256;
+    white-space:nowrap;
+  }
+  .job ul{ margin:7px 0 0; padding-left:18px; }
+  .job li{ font-size:13.8px; line-height:1.55; color:#3a4138; margin-bottom:3px; }
+
+  .edu-title{ font-weight:700; color:var(--pine-deep); font-size:14.5px; }
+
+  @media print{
+    @page{ size:A4; margin:0; }
+    body{ background:var(--paper); }
+    .toolbar{ display:none !important; }
+    .stage{ padding:0; min-height:0; }
+    .sheet{
+      box-shadow:none;
+      max-width:none;
+      width:210mm;
+      min-height:297mm;
+      margin:0 auto;
+    }
+    .side, .sheet{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+
+  @media (max-width:760px){
+    .stage{ padding:90px 0 0; }
+    .sheet{ grid-template-columns:1fr; box-shadow:none; min-height:0; }
+    .sheet::before{ display:none; }
+    .side{ padding:34px 26px; }
+    .main{ padding:34px 26px 50px; }
+    .name{ font-size:30px; }
+    .toolbar{ top:12px; right:12px; left:12px; justify-content:flex-end; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button id="printBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+      Imprimer / PDF
+    </button>
+  </div>
+
+  <div class="stage">
+    <div class="sheet">
+
+      <aside class="side">
+        <div class="photo-wrap">
+          <img id="photoImg" src="assets/photo.jpg" alt="Photo de Mohamed Aziz Cherni">
+        </div>
+
+        <h2>Contact</h2>
+        <ul class="contact-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span>22 449 920</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <a href="mailto:chernipop@gmail.com">chernipop@gmail.com</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            <a href="https://aziz-the-developer.netlify.app" target="_blank" rel="noopener">aziz-the-developer.netlify.app</a>
+          </li>
+        </ul>
+
+        <h2>Langues</h2>
+        <div>
+          <div class="lang-row"><span>Arabe</span><span class="lang-level">MATERNELLE</span></div>
+          <div class="lang-row"><span>Français</span><span class="lang-level">INTERMÉDIAIRE</span></div>
+          <div class="lang-row"><span>Anglais</span><span class="lang-level">COURANT</span></div>
+        </div>
+
+        <h2>Compétences</h2>
+        <ul class="skill-list">
+          <li>Relation client &amp; sens du service</li>
+          <li>Travail en équipe et esprit collaboratif</li>
+          <li>Microsoft Word, Excel, PowerPoint</li>
+          <li>Bases en Python &amp; automatisation</li>
+          <li>Freelance en développement web</li>
+        </ul>
+
+        <div class="side-footer">CV — MIS À JOUR 2026</div>
+      </aside>
+
+      <main class="main">
+        <h1 class="name">Mohamed Aziz Cherni</h1>
+        <p class="role">Vendeur / Conseiller Clientèle — Sens du service et du travail d'équipe</p>
+        <hr class="rule">
+
+        <section class="section">
+          <h2 class="section-title">Profil</h2>
+          <p class="profile-text">Jeune niveau bachelor en Sciences de l'Informatique, dynamique et souriant, fort d'une expérience confirmée dans la relation client acquise sur plusieurs saisons (Géant, Magic City, Kiabi). À l'aise dans le contact humain, l'écoute et l'accompagnement des clients, je recherche aujourd'hui une opportunité dans le domaine de la vente et de la communication client, où je pourrai mettre à profit mon sens du service, mon esprit d'équipe et ma motivation pour évoluer au sein d'une entreprise dynamique.</p>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Expérience professionnelle</h2>
+
+          <div class="job">
+            <div class="job-head">
+              <span><span class="job-title">Vendeur Saisonnier</span> <span class="job-place">— Kiabi, Azur City</span></span>
+              <span class="job-date">RAMADAN 2025</span>
+            </div>
+            <ul>
+              <li>Accueil, conseil et accompagnement des clients en magasin</li>
+              <li>Mise en rayon, gestion des stocks et présentation des produits</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="job-head">
+              <span><span class="job-title">Caissier Saisonnier</span> <span class="job-place">— Magic City, Azur City</span></span>
+              <span class="job-date">RAMADAN 2024</span>
+            </div>
+            <ul>
+              <li>Encaissement, gestion de la caisse et clôture journalière</li>
+              <li>Orientation et assistance des clients tout au long de leur passage en caisse</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="job-head">
+              <span><span class="job-title">Caissier Saisonnier</span> <span class="job-place">— Géant, Azur City</span></span>
+              <span class="job-date">JUIN–JUILLET 2023</span>
+            </div>
+            <ul>
+              <li>Accueil et encaissement d'un grand flux de clients</li>
+              <li>Travail en équipe dans un environnement dynamique et exigeant</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Formation</h2>
+          <div class="edu-title">Bachelor en Sciences de l'Informatique</div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">Motivation</h2>
+          <p class="motivation-text">Doté d'un excellent sens du contact et d'une réelle aisance dans la communication, je suis activement à la recherche d'une opportunité dans le domaine de la vente et de la relation client. Mes expériences saisonnières m'ont permis de développer un véritable goût pour le travail en équipe, l'écoute des besoins des clients et la satisfaction du service rendu. Sérieux, motivé et toujours prêt à apprendre, je souhaite aujourd'hui m'investir pleinement dans une entreprise dynamique, où je pourrai mettre mes compétences au service de la clientèle tout en évoluant au sein d'une équipe soudée.</p>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+<script>
+  document.getElementById('printBtn').addEventListener('click', function(){
+    window.print();
+  });
+</script>
+</body>
+</html>
